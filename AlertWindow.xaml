@@ -1,0 +1,45 @@
+<Window x:Class="PomodoroTimer.AlertWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStyle="None" Topmost="True" ShowInTaskbar="False"
+        WindowState="Maximized" AllowsTransparency="True"
+        Background="#F0E74C3C" Cursor="Hand"
+        MouseLeftButtonDown="Window_MouseLeftButtonDown"
+        KeyDown="Window_KeyDown">
+    <Window.Resources>
+        <Storyboard x:Key="PulseAnim" RepeatBehavior="Forever" AutoReverse="True">
+            <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                             From="1.0" To="0.6" Duration="0:0:0.8"/>
+        </Storyboard>
+    </Window.Resources>
+    <Grid>
+        <Border CornerRadius="24" Background="#F02C3E50" Width="480" Height="280"
+                HorizontalAlignment="Center" VerticalAlignment="Center"
+                x:Name="ContentBorder">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                <TextBlock Text="⏰" FontSize="64" HorizontalAlignment="Center"/>
+                <TextBlock Text="时间到！" FontSize="48" FontWeight="Bold"
+                           Foreground="White" HorizontalAlignment="Center"
+                           Margin="0,10,0,0"/>
+                <TextBlock x:Name="NextLabel" Text="下一段：☕ 休息 5:00"
+                           FontSize="20" Foreground="#CCCCCC"
+                           HorizontalAlignment="Center" Margin="0,20,0,0"/>
+                <!-- 闪烁提示文字 -->
+                <TextBlock x:Name="DismissHint" Text="单击鼠标进入下一阶段"
+                           FontSize="15" Foreground="#FFBB88"
+                           HorizontalAlignment="Center" Margin="0,18,0,0">
+                    <TextBlock.Triggers>
+                        <EventTrigger RoutedEvent="Loaded">
+                            <BeginStoryboard>
+                                <Storyboard RepeatBehavior="Forever" AutoReverse="True">
+                                    <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                                                     From="1.0" To="0.25" Duration="0:0:1.2"/>
+                                </Storyboard>
+                            </BeginStoryboard>
+                        </EventTrigger>
+                    </TextBlock.Triggers>
+                </TextBlock>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

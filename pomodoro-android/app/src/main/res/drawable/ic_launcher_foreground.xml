@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 番茄主体 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,28 C44,28 36,37 36,48 C36,44 34,39 31,38 C27,37 24,40 25,44
+                           C27,50 33,56 36,60 C32,68 27,78 27,82 C27,88 33,92 40,90
+                           C44,89 47,86 49,83 C49,86 48,89 49,91 C50,94 53,94 54,93
+                           C55,94 58,94 59,91 C60,89 59,86 59,83 C62,87 64,90 68,90
+                           C75,92 81,88 81,82 C81,78 76,69 72,60 C75,56 81,50 83,44
+                           C84,40 81,37 77,38 C74,39 72,44 72,48 C72,37 64,28 54,28Z" />
+
+    <!-- 番茄叶子 -->
+    <path
+        android:fillColor="#2ECC71"
+        android:pathData="M54,28 C52,24 44,18 40,22 C36,26 44,30 48,30 C50,28 53,28 54,28Z" />
+    <path
+        android:fillColor="#2ECC71"
+        android:pathData="M54,28 C56,24 64,18 68,22 C72,26 64,30 60,30 C58,28 55,28 54,28Z" />
+</vector>

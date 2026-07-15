@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 品牌主色 -->
+    <color name="brand_work">#E74C3C</color>       <!-- 番茄红-工作 -->
+    <color name="brand_break">#3498DB</color>      <!-- 蓝色-休息 -->
+    <color name="brand_green">#27AE60</color>      <!-- 绿色-解锁 -->
+
+    <!-- 暗色主题 -->
+    <color name="bg_dark">#1E1E2E</color>          <!-- 主背景 -->
+    <color name="bg_surface">#252540</color>       <!-- 卡片背景 -->
+    <color name="bg_surface2">#2D2D44</color>      <!-- 输入框背景 -->
+
+    <!-- 文字颜色 -->
+    <color name="text_primary">#F5F5F5</color>     <!-- 主文字 -->
+    <color name="text_secondary">#A0A0B0</color>   <!-- 次要文字 -->
+    <color name="text_hint">#808090</color>        <!-- 提示文字 -->
+
+    <!-- 功能色 -->
+    <color name="accent">#3D3D5C</color>           <!-- 分割线/边框 -->
+    <color name="warning">#F39C12</color>          <!-- 警告 -->
+    <color name="error">#E74C3C</color>            <!-- 错误 -->
+
+    <!-- 图标 -->
+    <color name="ic_background">#E74C3C</color>    <!-- 图标背景 -->
+</resources>

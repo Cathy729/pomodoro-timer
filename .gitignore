@@ -1,0 +1,40 @@
+# ——— 构建产物 ———
+bin/
+obj/
+build/
+out/
+.gradle/
+*.apk
+*.aab
+*.ap_
+
+# ——— IDE ———
+.idea/
+*.iml
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# ——— Node ———
+node_modules/
+npm-debug.log*
+.env
+
+# ——— 系统 ———
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+*.bak
+
+# ——— 发布 ———
+publish/
+
+# ——— LobeHub ———
+lobehub-repo/
+chinese-pack/
+
+# ——— Claude ———
+.claude/

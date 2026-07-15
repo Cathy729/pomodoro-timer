@@ -1,0 +1,16 @@
+{
+  "name": "pomodoro-parental-server",
+  "version": "2.0.0",
+  "description": "番茄钟家长管控云端后端 — 支持公众号/邮件双通道通知",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "cors": "^2.8.5",
+    "nodemailer": "^6.9.0",
+    "dotenv": "^16.4.0"
+  }
+}

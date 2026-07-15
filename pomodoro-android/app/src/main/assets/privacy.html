@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>番茄钟 · 隐私政策</title>
+  <style>
+    :root {
+      --bg: #1E1E2E; --surface: #252540; --text: #F5F5F5;
+      --text2: #A0A0B0; --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.8; padding: 20px;
+    }
+    .container { max-width: 700px; margin: 0 auto; }
+    h1 { font-size: 24px; color: #E74C3C; margin-bottom: 8px; text-align: center; }
+    .date { text-align: center; color: var(--text2); font-size: 13px; margin-bottom: 30px; }
+    h2 { font-size: 18px; color: #3498DB; margin-top: 30px; margin-bottom: 10px; }
+    p { margin-bottom: 12px; color: var(--text2); font-size: 14px; }
+    ul { margin: 8px 0 16px 20px; }
+    li { color: var(--text2); font-size: 14px; margin-bottom: 4px; }
+    .card {
+      background: var(--surface); border-radius: var(--radius); padding: 24px;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🍅 番茄钟 · 隐私政策</h1>
+    <p class="date">更新日期：2024年7月16日</p>
+
+    <div class="card">
+      <h2>一、信息收集</h2>
+      <p>番茄钟 App 是一款番茄工作法计时工具，同时提供家长管控功能。我们仅收集以下必要信息：</p>
+      <ul>
+        <li><strong>设备标识符</strong>：用于区分不同设备，实现远程管控功能</li>
+        <li><strong>家长账号 ID</strong>：用于关联家长控制台与孩子设备</li>
+        <li><strong>家长联系方式</strong>（可选）：邮箱和/或微信公众号 OpenID，仅用于发送管控通知</li>
+        <li><strong>使用数据</strong>：管控事件日志（启动/停止/解锁等操作记录）</li>
+        <li><strong>安装应用列表</strong>：仅用于学习 App 白名单功能，不上传</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>二、信息使用</h2>
+      <ul>
+        <li>设备标识符用于心跳上报和远程指令接收</li>
+        <li>家长联系方式仅用于发送管控相关通知（关机告警、密码错误告警等）</li>
+        <li>事件日志仅存储在您的私人服务器上</li>
+        <li>我们<strong>不会</strong>将任何数据出售或分享给第三方</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>三、权限说明</h2>
+      <p>本应用需要以下权限来实现核心功能：</p>
+      <ul>
+        <li><strong>网络权限</strong>：与云端服务器通信（心跳上报、指令接收）</li>
+        <li><strong>前台服务权限</strong>：保持家长管控后台运行</li>
+        <li><strong>悬浮窗权限</strong>：管控期间显示全屏锁定界面</li>
+        <li><strong>使用情况统计权限</strong>：检测前台 App，实现白名单管理</li>
+        <li><strong>开机自启权限</strong>：关机重启后自动恢复管控状态</li>
+        <li><strong>通知权限</strong>：显示管控状态通知</li>
+      </ul>
+      <p>所有权限均需用户明确授权后生效。</p>
+    </div>
+
+    <div class="card">
+      <h2>四、数据安全</h2>
+      <ul>
+        <li>数据传输使用 HTTPS 加密</li>
+        <li>密码使用 SHA-256 哈希存储，不保存明文</li>
+        <li>云端服务器由您自行部署，数据完全由您掌控</li>
+        <li>邮件通知使用 SMTP 加密传输</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>五、用户权利</h2>
+      <ul>
+        <li>您可以随时停止使用家长管控功能</li>
+        <li>您可以随时删除云端服务器上的所有数据</li>
+        <li>您可以随时卸载本应用</li>
+        <li>家长联系方式可以随时修改或删除</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>六、联系我们</h2>
+      <p>如有任何隐私相关问题，请通过以下方式联系：</p>
+      <ul>
+        <li>微信公众号：玩转番茄钟</li>
+        <li>GitHub：https://github.com/Cathy729/pomodoro-timer</li>
+      </ul>
+    </div>
+
+    <p style="text-align:center;color:var(--text2);margin-top:30px;font-size:12px;">
+      © 2024 番茄钟 · 保留所有权利
+    </p>
+  </div>
+</body>
+</html>

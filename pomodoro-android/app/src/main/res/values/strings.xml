@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">番茄钟</string>
+    <string name="app_desc">番茄工作法计时器 · 家长管控</string>
+
+    <!-- 权限说明 -->
+    <string name="perm_overlay_title">悬浮窗权限</string>
+    <string name="perm_overlay_desc">用于在管控时间到时显示全屏锁定界面</string>
+    <string name="perm_usage_title">使用情况访问</string>
+    <string name="perm_usage_desc">用于在学习时间段检测前台应用，实现白名单功能</string>
+
+    <!-- 家长管控 -->
+    <string name="control_duration_title">时长管控</string>
+    <string name="control_window_title">时段管控</string>
+    <string name="pin_placeholder">输入 4 位数密码</string>
+    <string name="lock_title">设备已锁定</string>
+    <string name="lock_desc">使用时间已到，请家长输入密码解锁</string>
+
+    <!-- PiP 悬浮窗 -->
+    <string name="pip_work">工作中</string>
+    <string name="pip_break">休息中</string>
+
+    <!-- 通知 -->
+    <string name="channel_name">家长管控</string>
+    <string name="channel_desc">家长管控服务的常驻通知</string>
+    <string name="notify_control_active">🛡️ 管控中</string>
+</resources>

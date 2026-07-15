@@ -1,0 +1,144 @@
+📦 LobeHub 技能市场 + Android Studio 汉化 — 完整配置指引
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+                    2026 年 7 月 9 日
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+第一部分：LobeHub 技能市场
+━━━━━━━━━━━━━━━━━━━━━
+
+▎什么是 LobeHub？
+
+LobeHub 是一个 Claude Code / Cursor / Codex 等 AI 编程助手的技能商店。
+里面有 33 万多个技能，可以帮 AI 更好地完成各种任务（比如生成 PDF、
+部署到云、编辑文档等）。
+
+在你的电脑上已经安装好了 LobeHub CLI 工具，注册了身份，
+并安装了第一个技能（技能搜索引擎）。
+
+
+▎当前状态
+
+✅ LobeHub CLI 已安装：npm 全局包 @lobehub/market-cli
+✅ LobeHub 账号已注册：设备 ID cli_Jn1BWxGQm9akCAVO5iJ0AHCjdXUW4uPi
+   （凭据保存在 C:\Users\13032\.lobehub-market\credentials.json）
+✅ 第一个技能已安装：lobehub-skills-search-engine
+   （位于 C:\Users\13032\.claude\skills\lobehub-skills-search-engine\）
+
+
+▎怎么搜索和安装技能
+
+以后在 Claude Code 中，你只需告诉我类似下面的话：
+
+  "用 LobeHub 搜索一个 PDF 处理技能"
+  "从 LobeHub 安装一个云部署技能"
+
+或者手动执行命令：
+
+  # 搜索技能（需要先注册，你已完成）
+  npx -y @lobehub/market-cli skills search --query "你要找的功能"
+
+  # 查看技能详情
+  npx -y @lobehub/market-cli skills view <技能名称>
+
+  # 安装技能到 Claude Code
+  npx -y @lobehub/market-cli skills install <技能名称> --agent claude-code
+
+  # 安装技能到全局目录
+  npx -y @lobehub/market-cli skills install <技能名称> --agent claude-code
+
+
+▎常用的 LobeHub 技能推荐
+
+| 技能名称                         | 用途                     |
+|--------------------------------|--------------------------|
+| lobehub-skills-search-engine   | 技能搜索引擎（已安装）      |
+| github-ops                     | GitHub 操作               |
+| pdf-reader                     | PDF 处理                  |
+| deployment-helper              | 部署到云平台               |
+| frontend-ui-builder            | 前端 UI 构建              |
+
+
+▎从 GitHub 直接安装技能
+
+有些技能不在 LobeHub 上，需要从 GitHub 直接下载：
+
+  1. 找到 GitHub 仓库（如 https://github.com/xxx/skills）
+  2. 将 skills/ 目录复制到 C:\Users\13032\.claude\skills\ 下
+  3. 重启 Claude Code 即可使用
+
+你已经安装的 GitHub 技能：
+
+  ✅ find-skills        → C:\Users\13032\.claude\skills\vercel-find-skills\
+  ✅ frontend-design    → C:\Users\13032\.claude\skills\frontend-design\
+  ✅ skill-creator      → C:\Users\13032\.claude\skills\skill-creator\
+  ✅ andrej-karpathy    → C:\Users\13032\.claude\skills\andrej-karpathy-skills\
+
+
+
+第二部分：Android Studio 汉化
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+▎当前状态
+
+✅ 汉化包已下载：D:\ClaudeOutput\PomodoroTimer mobile vision\chinese-pack\zh.jar (12.6 MB)
+✅ 已复制到 Android Studio 插件目录
+
+Android Studio 版本：AI-261.23567.138.2611.15646644 (2026.1.x)
+汉化包版本：zh-261.22158.277 (兼容)
+
+
+▎安装步骤（需要你在 Android Studio 中操作）
+
+步骤 1：打开 Android Studio
+
+  双击 D:\Android Studio\bin\studio64.exe
+
+步骤 2：安装汉化插件
+
+  方式一（推荐）：
+    ① 点击菜单 File → Settings → Plugins
+    ② 点击右上角的 ⚙ 齿轮图标
+    ③ 选择 "Install Plugin from Disk..."（从磁盘安装插件）
+    ④ 浏览选择此文件：
+       D:\ClaudeOutput\PomodoroTimer mobile vision\chinese-pack\zh.jar
+    ⑤ 点击 OK，等待安装完成
+    ⑥ 点击 "Restart IDE" 重启
+
+  方式二（如果方式一不行）：
+    ① 确认 D:\Android Studio\plugins\zh.jar 存在
+    ② 重启 Android Studio
+    ③ 进入 Settings → Plugins 检查是否已加载
+
+步骤 3：切换到中文语言
+
+  ① File → Settings → Appearance & Behavior → System Settings
+     → Language and Region
+  ② 在 "Language" 下拉菜单中选择 "Chinese (Simplified)"
+  ③ 点击 OK
+  ④ 再次重启 Android Studio
+  ⑤ 应该看到全中文界面了！
+
+
+▎常见问题
+
+Q：安装后还是英文？
+A：① 确认在 Plugins 中已启用该插件
+   ② 确认在 Language and Region 中选择了 Chinese
+   ③ 重启 Android Studio
+   ④ 清除缓存：删除 C:\Users\13032\.AndroidStudio<版本号>\system\caches
+
+Q：提示插件不兼容？
+A：汉化包理论上兼容所有 Android Studio 版本。
+   如果报错，用压缩软件打开 zh.jar，
+   修改 META-INF/plugin.xml 中的 <version> 范围为你当前的版本号。
+
+
+第三部分：总结检查清单
+━━━━━━━━━━━━━━━━━━
+
+  □ LobeHub 搜索技能  ✅ 已安装
+  □ LobeHub 账号注册   ✅ 已完成
+  □ GitHub Skills      ✅ 4 个已安装
+  □ AS 汉化包下载      ✅ zh.jar 就位
+  □ AS 汉化包安装       ⏳ 需手动操作（按第二部分指引）
+  □ AS 切换中文         ⏳ 需手动操作（按第二部分指引）

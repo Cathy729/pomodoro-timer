@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 自动备份规则：排除音频文件（体积大） -->
+    <full-backup-content>
+        <include domain="sharedpref" path="pomodoro_parental.xml" />
+        <include domain="database" />
+        <exclude domain="file" path="assets" />
+    </full-backup-content>
+</resources>
