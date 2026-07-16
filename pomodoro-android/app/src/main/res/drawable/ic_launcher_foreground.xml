@@ -1,25 +1,76 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- 番茄钟自适应图标前景（108dp 画布，72dp 安全区） -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <!-- 番茄主体 -->
+    <!-- ═══════════════ 番茄主体（白色剪影，宽扁饱满） ═══════════════ -->
+    <!-- 宽约 48dp，高约 40dp，宽高比 1.2，明显横宽 -->
     <path
         android:fillColor="#FFFFFF"
-        android:pathData="M54,28 C44,28 36,37 36,48 C36,44 34,39 31,38 C27,37 24,40 25,44
-                           C27,50 33,56 36,60 C32,68 27,78 27,82 C27,88 33,92 40,90
-                           C44,89 47,86 49,83 C49,86 48,89 49,91 C50,94 53,94 54,93
-                           C55,94 58,94 59,91 C60,89 59,86 59,83 C62,87 64,90 68,90
-                           C75,92 81,88 81,82 C81,78 76,69 72,60 C75,56 81,50 83,44
-                           C84,40 81,37 77,38 C74,39 72,44 72,48 C72,37 64,28 54,28Z" />
+        android:pathData="M54,40
+            C66,38  78,44  78,58
+            C78,72  66,80  54,80
+            C42,80  30,72  30,58
+            C30,44  42,38  54,40Z" />
 
-    <!-- 番茄叶子 -->
+    <!-- ═══════════════ 左上高光（半透明白色椭圆形） ═══════════════ -->
     <path
-        android:fillColor="#2ECC71"
-        android:pathData="M54,28 C52,24 44,18 40,22 C36,26 44,30 48,30 C50,28 53,28 54,28Z" />
+        android:fillColor="#33FFFFFF"
+        android:pathData="M38,50
+            C38,44  46,40  54,40
+            C48,44  42,52  42,60
+            C42,70  48,78  56,80
+            C48,78  38,68  38,50Z" />
+
+    <!-- ═══════════════ 果蒂：4 片小叶 + 短茎（绿色，紧贴顶部中央） ═══════════════ -->
     <path
-        android:fillColor="#2ECC71"
-        android:pathData="M54,28 C56,24 64,18 68,22 C72,26 64,30 60,30 C58,28 55,28 54,28Z" />
+        android:fillColor="#4ADE80"
+        android:pathData="
+            M48,42  L44,36  L50,41  Z
+            M51,42  L49,34  L53,41  Z
+            M54,42  L54,32  L56,41  Z
+            M57,42  L59,34  L55,41  Z
+            M60,42  L64,36  L58,41  Z" />
+
+    <!-- ═══════════════ 计时面板（圆角矩形，浅米白色底） ═══════════════ -->
+    <!-- 位于番茄正面中下部 -->
+    <path
+        android:fillColor="#FFFDF7"
+        android:pathData="M39,60 L69,60 C74,60 78,63 78,66 L78,74 C78,77 74,80 69,80 L39,80 C34,80 30,77 30,74 L30,66 C30,63 34,60 39,60 Z" />
+
+    <!-- 面板细边框（暖灰 #E0DBD0） -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#E0DBD0"
+        android:strokeWidth="0.8"
+        android:pathData="M39,60 L69,60 C74,60 78,63 78,66 L78,74 C78,77 74,80 69,80 L39,80 C34,80 30,77 30,74 L30,66 C30,63 34,60 39,60 Z" />
+
+    <!-- 面板顶部色条（番茄红装饰） -->
+    <path
+        android:fillColor="#DC2626"
+        android:fillAlpha="0.35"
+        android:pathData="M39,60 L69,60 L69,62.5 L39,62.5 Z" />
+
+    <!-- ═══════════════ 时钟指针（面板内，深灰色） ═══════════════ -->
+    <!-- 分针（较长，指向 12 点方向） -->
+    <path
+        android:fillColor="#1F2937"
+        android:pathData="M53,62 L54,68 L55,62 Z" />
+    <!-- 时针（较短，指向 4 点方向） -->
+    <path
+        android:fillColor="#1F2937"
+        android:pathData="M54,63 L58,68 L53,68 Z" />
+    <!-- 中心圆点 -->
+    <path
+        android:fillColor="#DC2626"
+        android:pathData="M53,67 C53,65.5 54.5,64 56,64 C57.5,64 55,65.5 55,67 C55,68.5 53.5,68.5 53,67 Z" />
+
+    <!-- ═══════════════ 底部微小投影（茄子色半透明弧） ═══════════════ -->
+    <path
+        android:fillColor="#0D000000"
+        android:pathData="M36,78 C36,82 54,84 72,78 C62,82 46,82 36,78 Z" />
+
 </vector>

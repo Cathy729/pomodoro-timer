@@ -9,7 +9,7 @@
 │       │   ├── JsBridge.java              # JS↔原生桥接(@JavascriptInterface)
 │       │   ├── PiPHelper.java             # 画中画悬浮窗
 │       │   ├── ParentalControlService.java # 管控前台服务(计时+白名单+心跳)
-│       │   ├── LockOverlayActivity.java   # 全屏锁定覆盖层
+│       │   ├── LockOverlayActivity.java   # 全屏锁定覆盖层（XML布局，手机+平板自适应）
 │       │   ├── AppMonitorHelper.java      # 前台App检测+黑名单
 │       │   ├── CloudSyncHelper.java       # 云端通信(心跳/事件/指令)
 │       │   ├── BootShutdownReceiver.java  # 开关机广播
@@ -19,7 +19,18 @@
 │       │   ├── index.html + app.js + styles.css  # 番茄钟主界面
 │       │   ├── privacy.html               # 隐私政策
 │       │   └── *.wav/*.mp3                # 音频文件
-│       └── res/mipmap-*/ic_launcher.png   # 应用图标(5种密度)
+│       ├── res/
+│       │   ├── drawable/                   # 图标矢量（番茄+渐变+计时面板）
+│       │   │   ├── ic_launcher_foreground.xml
+│       │   │   └── ic_launcher_background.xml
+│       │   ├── layout/                     # 手机布局
+│       │   │   └── activity_lock_overlay.xml
+│       │   ├── layout-sw600dp/             # 平板布局（≥600dp自动切换）
+│       │   │   └── activity_lock_overlay.xml
+│       │   └── mipmap-*/                   # PNG图标(5密度, SVG母版渲染)
+│       │       ├── ic_launcher.png
+│       │       └── ic_launcher_round.png
+├── app_icon.svg               # App图标SVG母版(512×512, 轻拟物, 浏览器可预览)
 ├── server/                   # Node.js后端(Express)
 │   ├── server.js             # 全部API(见下方端点表)
 │   ├── .env.example          # 环境变量模板(SMTP+公众号)
@@ -82,6 +93,8 @@
 ## 常见修改路径
 - 改UI→`assets/index.html`+`styles.css`+`app.js`
 - 改原生功能→对应Java文件
+- 改图标→`app_icon.svg`→`node generate-icons.js`（或用 sharp 转化）
+- 改锁定界面样式→`res/layout/activity_lock_overlay.xml`（手机）和`res/layout-sw600dp/`（平板）
 - 改后端逻辑→`server.js`
 - 改通知模板→`server.js`中`buildEmailHtml()`
 - 添加华为黑名单→`AppMonitorHelper.java`中`SETTINGS_BLACKLIST`

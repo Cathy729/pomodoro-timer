@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 平板端锁定覆盖层布局 (sw600dp) -->
+<!-- 居中容器 + 更大字号 + 更宽间距，适配华为平板 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/lock_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:background="#1E1E2E"
+    android:padding="96dp">
+
+        <!-- 约束最大宽度卡片 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:maxWidth="480dp"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:layout_gravity="center">
+
+            <!-- 锁图标（平板放大） -->
+            <TextView
+                android:id="@+id/lock_icon"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🔒"
+                android:textSize="96sp"
+                android:gravity="center" />
+
+            <!-- 标题（平板放大） -->
+            <TextView
+                android:id="@+id/lock_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="设备已锁定"
+                android:textColor="#E74C3C"
+                android:textSize="36sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:paddingTop="32dp"
+                android:paddingBottom="12dp" />
+
+            <!-- 状态说明（平板放大） -->
+            <TextView
+                android:id="@+id/lock_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="使用时间已到\n请家长输入密码解锁"
+                android:textColor="#A0A0B0"
+                android:textSize="20sp"
+                android:gravity="center"
+                android:lineSpacingExtra="10dp" />
+
+            <!-- PIN 输入框（平板放大） -->
+            <EditText
+                android:id="@+id/lock_pin_input"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="输入 4 位数密码"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#606070"
+                android:textSize="28sp"
+                android:gravity="center"
+                android:background="#2D2D44"
+                android:padding="32dp"
+                android:inputType="numberPassword"
+                android:maxLines="1"
+                android:layout_marginTop="48dp"
+                android:layout_marginBottom="24dp" />
+
+            <!-- 解锁按钮（平板放大） -->
+            <Button
+                android:id="@+id/lock_unlock_btn"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="🔓 解锁"
+                android:textColor="#FFFFFF"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:backgroundTint="#27AE60"
+                android:padding="16dp"
+                android:layout_marginBottom="24dp" />
+
+            <!-- 紧急解锁按钮 -->
+            <Button
+                android:id="@+id/lock_emergency_btn"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="🆘 紧急申请解锁"
+                android:textColor="#E74C3C"
+                android:textSize="18sp"
+                android:backgroundTint="#00000000"
+                android:layout_marginBottom="48dp" />
+
+            <!-- 提示文字 -->
+            <TextView
+                android:id="@+id/lock_hint"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="管控期间系统设置已被屏蔽\n如需帮助请点击紧急申请"
+                android:textColor="#606070"
+                android:textSize="14sp"
+                android:gravity="center" />
+
+        </LinearLayout>
+</LinearLayout>

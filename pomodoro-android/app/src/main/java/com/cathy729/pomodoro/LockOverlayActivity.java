@@ -11,11 +11,8 @@ import android.os.VibrationEffect;
 import android.os.Vibrator;
 import android.view.Gravity;
 import android.view.KeyEvent;
-import android.view.View;
 import android.view.WindowManager;
-import android.widget.Button;
 import android.widget.EditText;
-import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -53,7 +50,28 @@ public class LockOverlayActivity extends Activity {
 
         // 全屏 + 锁屏上显示 + 保持屏幕常亮
         setupWindowFlags();
-        buildUI();
+        // 使用 XML 布局（自动适配手机/平板）
+        setContentView(R.layout.activity_lock_overlay);
+        bindViews();
+    }
+
+    private void bindViews() {
+        pinInput = findViewById(R.id.lock_pin_input);
+        statusText = findViewById(R.id.lock_status);
+
+        // 设置状态文字
+        String controlType = prefs.getControlType();
+        if ("window".equals(controlType)) {
+            statusText.setText("管控时段中\n" + prefs.getWindowStart() + " — " + prefs.getWindowEnd()
+                + "\n\n请家长输入密码解锁");
+        } else {
+            statusText.setText("使用时间已到\n请家长输入密码解锁");
+        }
+
+        // 解锁按钮
+        findViewById(R.id.lock_unlock_btn).setOnClickListener(v -> attemptUnlock());
+        // 紧急解锁按钮
+        findViewById(R.id.lock_emergency_btn).setOnClickListener(v -> requestEmergency());
     }
 
     private void setupWindowFlags() {
@@ -76,103 +94,6 @@ public class LockOverlayActivity extends Activity {
         // 使窗口不可被滑动关闭
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         setFinishOnTouchOutside(false);
-    }
-
-    private void buildUI() {
-        LinearLayout root = new LinearLayout(this);
-        root.setOrientation(LinearLayout.VERTICAL);
-        root.setGravity(Gravity.CENTER);
-        root.setBackgroundColor(Color.parseColor("#1E1E2E"));
-        root.setPadding(60, 80, 60, 80);
-
-        // ---- 锁图标 ----
-        TextView lockIcon = new TextView(this);
-        lockIcon.setText("🔒");
-        lockIcon.setTextSize(80);
-        lockIcon.setGravity(Gravity.CENTER);
-        root.addView(lockIcon);
-
-        // ---- 标题 ----
-        TextView title = new TextView(this);
-        title.setText("设备已锁定");
-        title.setTextColor(Color.parseColor("#E74C3C"));
-        title.setTextSize(28);
-        title.setGravity(Gravity.CENTER);
-        title.setPadding(0, 30, 0, 10);
-        root.addView(title);
-
-        // ---- 说明文字 ----
-        statusText = new TextView(this);
-
-        String controlType = prefs.getControlType();
-        if ("window".equals(controlType)) {
-            statusText.setText("管控时段中\n" + prefs.getWindowStart() + " — " + prefs.getWindowEnd()
-                + "\n\n请家长输入密码解锁");
-        } else {
-            statusText.setText("使用时间已到\n请家长输入密码解锁");
-        }
-        statusText.setTextColor(Color.parseColor("#A0A0B0"));
-        statusText.setTextSize(16);
-        statusText.setGravity(Gravity.CENTER);
-        statusText.setLineSpacing(8, 1.2f);
-        root.addView(statusText);
-
-        // ---- PIN 输入框 ----
-        pinInput = new EditText(this);
-        pinInput.setHint("输入 4 位数密码");
-        pinInput.setTextColor(Color.WHITE);
-        pinInput.setHintTextColor(Color.parseColor("#606070"));
-        pinInput.setTextSize(24);
-        pinInput.setGravity(Gravity.CENTER);
-        pinInput.setBackgroundColor(Color.parseColor("#2D2D44"));
-        pinInput.setPadding(30, 25, 30, 25);
-        pinInput.setInputType(android.text.InputType.TYPE_CLASS_NUMBER
-                            | android.text.InputType.TYPE_NUMBER_VARIATION_PASSWORD);
-        pinInput.setMaxLines(1);
-
-        LinearLayout.LayoutParams inputParams = new LinearLayout.LayoutParams(
-            LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        inputParams.setMargins(0, 40, 0, 20);
-        pinInput.setLayoutParams(inputParams);
-        root.addView(pinInput);
-
-        // ---- 解锁按钮 ----
-        Button unlockBtn = new Button(this);
-        unlockBtn.setText("🔓 解锁");
-        unlockBtn.setTextColor(Color.WHITE);
-        unlockBtn.setTextSize(20);
-        unlockBtn.setBackgroundColor(Color.parseColor("#27AE60"));
-        unlockBtn.setPadding(40, 20, 40, 20);
-        unlockBtn.setOnClickListener(v -> attemptUnlock());
-        LinearLayout.LayoutParams btnParams = new LinearLayout.LayoutParams(
-            LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        btnParams.setMargins(0, 10, 0, 20);
-        unlockBtn.setLayoutParams(btnParams);
-        root.addView(unlockBtn);
-
-        // ---- 紧急解锁按钮 ----
-        Button emergencyBtn = new Button(this);
-        emergencyBtn.setText("🆘 紧急申请解锁");
-        emergencyBtn.setTextColor(Color.parseColor("#E74C3C"));
-        emergencyBtn.setTextSize(16);
-        emergencyBtn.setBackgroundColor(Color.TRANSPARENT);
-        emergencyBtn.setOnClickListener(v -> requestEmergency());
-
-        LinearLayout.LayoutParams emBtnParams = new LinearLayout.LayoutParams(
-            LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        emBtnParams.setMargins(0, 0, 0, 40);
-        emergencyBtn.setLayoutParams(emBtnParams);
-        root.addView(emergencyBtn);
-
-        // ---- 提示文字 ----
-        TextView hint = new TextView(this);
-        hint.setText("管控期间系统设置已被屏蔽\n如需帮助请点击紧急申请");
-        hint.setTextColor(Color.parseColor("#606070"));
-        hint.setTextSize(12);
-        hint.setGravity(Gravity.CENTER);
-        root.addView(hint);
-
-        setContentView(root);
     }
 
     private void attemptUnlock() {

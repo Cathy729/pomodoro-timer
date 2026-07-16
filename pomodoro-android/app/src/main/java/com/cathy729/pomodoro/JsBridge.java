@@ -105,8 +105,10 @@ public class JsBridge {
                 s.put("end_time", prefs.getDurationEndTime());
             }
             if ("window".equals(prefs.getControlType())) {
-                s.put("window_start", prefs.getWindowStart());
-                s.put("window_end", prefs.getWindowEnd());
+                String ws = prefs.getWindowStart();
+                String we = prefs.getWindowEnd();
+                s.put("window_start", ws);
+                s.put("window_end", we);
                 s.put("in_window", Utils.isInTimeWindow(ws, we));
             }
             return s.toString();
